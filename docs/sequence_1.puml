@@ -1,0 +1,13 @@
+@startuml
+actor User
+participant Application
+participant VideoReader
+
+User -> Application : uploadVideo(path)
+Application -> VideoReader : open(path)
+VideoReader --> Application : video object
+User -> Application : readFrames()
+Application -> VideoReader : extractFrames()
+VideoReader --> Application : frames[]
+Application --> User : showFrames()
+@enduml

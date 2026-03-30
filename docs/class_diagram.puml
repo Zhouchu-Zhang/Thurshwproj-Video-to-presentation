@@ -1,0 +1,50 @@
+@startuml
+
+class Application {
+  +uploadVideo(path)
+  +readFrames()
+  +selectBorders(frame)
+  +generatePresentation()
+  +savePresentation(path)
+}
+
+class VideoReader {
+  +open(path)
+  +extractFrames() : list
+}
+
+class BorderSelector {
+  +detectOrSelect(frame) : tuple
+}
+
+abstract class Recognizer {
+  +recognize(frame, border) : Slide
+}
+
+class MockRecognizer {
+  +recognize(frame, border) : Slide
+}
+
+class Slide {
+  +title : str
+  +content : str
+  +image_path : str
+}
+
+class PresentationBuilder {
+  +build(slides) : str
+}
+
+class Exporter {
+  +exportMarkdown(path, text)
+}
+
+Application *-- VideoReader
+Application *-- BorderSelector
+Application *-- Recognizer
+Application *-- PresentationBuilder
+Application *-- Exporter
+Recognizer <|-- MockRecognizer
+Recognizer --> Slide
+
+@enduml

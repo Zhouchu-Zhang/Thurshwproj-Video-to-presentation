@@ -1,0 +1,13 @@
+@startuml
+actor User
+participant Application
+participant BorderSelector
+participant Recognizer
+
+User -> Application : selectBorders(frame)
+Application -> BorderSelector : detectOrSelect(frame)
+BorderSelector --> Application : border rectangle
+Application -> Recognizer : recognize(frame, border)
+Recognizer --> Application : slide content
+Application --> User : preview slide
+@enduml

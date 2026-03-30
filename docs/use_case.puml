@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+
+actor User
+
+rectangle "Video to Presentation Service" {
+  usecase "Upload video" as UC1
+  usecase "Read frames" as UC2
+  usecase "Select presentation borders" as UC3
+  usecase "Recognize slide content" as UC4
+  usecase "Generate md/marp" as UC5
+  usecase "Save presentation file" as UC6
+}
+
+User --> UC1
+User --> UC3
+User --> UC6
+
+UC1 --> UC2
+UC2 --> UC3
+UC3 --> UC4
+UC4 --> UC5
+UC5 --> UC6
+@enduml

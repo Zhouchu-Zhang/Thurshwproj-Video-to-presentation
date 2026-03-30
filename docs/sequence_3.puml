@@ -1,0 +1,14 @@
+@startuml
+actor User
+participant Application
+participant PresentationBuilder
+participant Exporter
+
+User -> Application : generatePresentation()
+Application -> PresentationBuilder : build(slides)
+PresentationBuilder --> Application : markdown text
+User -> Application : save(path)
+Application -> Exporter : exportMarkdown(path, markdown)
+Exporter --> Application : success
+Application --> User : show saved message
+@enduml
